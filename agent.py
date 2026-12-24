@@ -101,7 +101,8 @@ def generate_llm_response(state: State) -> State:
         response = groq_client.chat.completions.create(
             model="openai/gpt-oss-120b",
             messages=prompt,
-            max_tokens=500
+            max_tokens=500,
+            tool_choice="none"
         )
 
     answer = response.choices[0].message.content
